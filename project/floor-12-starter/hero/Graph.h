@@ -366,8 +366,25 @@ public:
     //     return order;
     // Stub returns {}, so phase 6 FAILs.
     std::vector<std::string> dfsOrder(const std::string& start) const {
-        (void)start;
-        return {};   // TODO Friday — DFS visit order over the Stack, each room once
+        std::vector<std::string> order;
+        if (!hasRoom(start)) return order; //unknown starting room, then return empty order
+        Stack<std::string> frontier; //stack instead of queue for depth first
+        std::unordered_set<std::string> visited;
+        frontier.push(start); //adding first to the unknown frontier
+        while (!frontier.empty()) { //while there are still rooms haven't visited yet
+            std::string here = frontier.top(); //looking at the newest
+            frontier.pop(); //taking off the newest room that you are looking at now
+            if (visited.count(here)) continue; //if already visited, then don't do more
+            visited.insert(here); //saying that you have now visited this string
+            order.push_back(here); //adding to the order
+            for (const std::string& next : neighbors(here)) { //going through each of the neighbors
+                if (!visited.count(next)) { //if not already visited
+                    frontier.push(next); //then added to vector of unvisited rooms
+                }
+            }
+        }
+        return order;
+           // TODO Friday — DFS visit order over the Stack, each room once
     }
 
 private:
